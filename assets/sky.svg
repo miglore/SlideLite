@@ -1,0 +1,44 @@
+<svg class="sky" viewBox="0 0 1040 300" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="skyTint" x2=".15" y2="1">
+   <stop stop-color="var(--sky-top)"/><stop offset="1" stop-color="var(--sky-bottom)"/>
+  </linearGradient>
+  <radialGradient id="haze"><stop stop-color="var(--light)" stop-opacity=".96"/><stop offset=".98" stop-color="var(--light)" stop-opacity="0"/></radialGradient>
+  <linearGradient id="veil"><stop offset=".13" stop-color="var(--sky-left)"/><stop offset=".36" stop-color="var(--sky-left)" stop-opacity=".97"/><stop offset=".60" stop-color="var(--sky-left)" stop-opacity="0"/></linearGradient>
+  <linearGradient id="crest" x2=".72" y2=".38"><stop stop-color="var(--hill2)"/><stop offset="1" stop-color="var(--hill3)"/></linearGradient>
+  <linearGradient id="slope" x2=".9" y2=".25"><stop stop-color="var(--hill3)"/><stop offset="1" stop-color="var(--hill4)"/></linearGradient>
+  <linearGradient id="fold" x1="0" x2=".95" y1="1" y2="0"><stop stop-color="#b92c0e"/><stop offset=".55" stop-color="#f74616"/><stop offset="1" stop-color="#ff8433"/></linearGradient>
+  <linearGradient id="wing" x1=".06" x2=".84" y1=".11" y2=".6"><stop stop-color="#ffbf62"/><stop offset=".36" stop-color="#ff8a2f"/><stop offset="1" stop-color="#ff5422"/></linearGradient>
+  <linearGradient id="paperWing" x2=".25" y2=".86"><stop stop-color="#fff6e9"/><stop offset=".72" stop-color="#fffefd"/><stop offset="1" stop-color="#ffddba"/></linearGradient>
+  <filter id="airshadow" x="-.35" y="-.45" width="2" height="2"><feDropShadow dx="0" dy="13" stdDeviation="10" flood-color="#932e17" flood-opacity=".19"/></filter>
+  <g id="spark"><path d="M0-7 Q.6-.6 6 0 Q.6.6 0 7 Q-.6.6-6 0 Q-.6-.6 0-7Z"/></g>
+ </defs>
+ <rect width="1040" height="300" fill="url(#skyTint)"/>
+ <ellipse cx="732" cy="175" rx="388" ry="274" fill="url(#haze)"/>
+ <circle cx="901" cy="122" r="70" fill="var(--sun)"/>
+ <g class="starlight" fill="#ffecce">
+  <use href="#spark" x="552" y="96"/><use href="#spark" x="931" y="43"/><use href="#spark" x="685" y="34"/>
+  <path d="M543 28h2v2h-2zM615 62h2v2h-2zM656 117h3v3h-3zM838 37h2v2h-2zM996 71h3v3h-3zM769 26h2v2h-2z"/>
+ </g>
+ <g fill="var(--cloud)">
+  <path d="M468 111c17-2 45-3 55-9 10-6 15-21 31-21 26 0 24 15 42 16 11 1 14 7 31 9 11 1 26 1 31 5z" opacity=".57"/>
+  <path d="M884 117c29-3 34-2 50-8 31-10 25-25 53-25 19 0 24 15 34 15 13 0 13-6 33-7v25z" opacity=".83"/>
+  <path d="M525 128h78l-50-3zM910 138h99l-35-3z" opacity=".68"/>
+ </g>
+ <path fill="var(--hill1)" d="M264 300V197c126-60 222-12 281-6 47 5 96-32 127-25 48 12 69 43 124 28 77-21 86-26 154-12l117-33v151z"/>
+ <path fill="var(--hill2)" d="M205 300V224Q280 186 354 168c79-19 178 46 244 42s91-13 122-8 76 34 137 9c94-39 99-48 114-54s56-18 80-22v165z"/>
+ <path fill="url(#crest)" d="M283 300c104-92 174-105 232-96 91 15 98 73 208 36 118-39 129-17 186-32 59-16 87-42 144-50v142z"/>
+ <path fill="url(#slope)" d="M397 300c89-43 149-48 209-42 91 10 119 38 199 7 81-31 130-71 246-82v117z"/>
+ <path fill="var(--hill5)" d="M655 300c55-18 141-25 202-29 70-5 115-28 186-67v96z"/>
+ <path fill="none" stroke="var(--rim)" stroke-width="1.4" d="M681 245c130-54 173-16 278-56 20-7 57-29 90-30M747 278c98-2 130-84 304-95"/>
+ <rect width="1040" height="300" fill="url(#veil)"/>
+ <path d="M402 272c72-1 189-39 196-89 7-54-92-20-54 16 31 29 108 3 170-56" stroke="var(--trail)" stroke-width="2" stroke-dasharray="6 8" stroke-linecap="round" fill="none"/>
+ <g filter="url(#airshadow)" stroke-linejoin="round">
+  <path d="M660 104 880 44 738 130Z" fill="url(#paperWing)"/>
+  <path d="M738 130 880 44 745 188Z" fill="url(#fold)"/>
+  <path d="M745 188 759 140 793 153Z" fill="#ad3314"/>
+  <path d="M759 140 880 44 836 177Z" fill="url(#wing)"/>
+  <path d="M660 104 880 44 759 140" stroke="#fff9e8" fill="none" stroke-width="1.35"/>
+  <path d="M759 140 745 188" stroke="#ffae69" fill="none" stroke-width="1"/>
+ </g>
+</svg>

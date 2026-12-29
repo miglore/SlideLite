@@ -1,74 +1,109 @@
-<!doctype html><html lang="zh-CN"><head><meta charset=utf-8>
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset=utf-8>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src @HASH@; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none';">
 <title>轻映</title>
-<style>
-:root{font:14px 'Microsoft YaHei UI','Noto Sans CJK SC',sans-serif;color:#233431;--green:#136654;--line:#dce4e1}
-*{box-sizing:border-box}body{margin:0;background:#f4f6f5;overflow:hidden;display:flex;flex-direction:column;height:100vh}
-[hidden]{display:none!important}button,select,input{font:inherit;color:inherit}button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:8px;height:35px;white-space:nowrap;background:white;padding:0 14px;cursor:pointer;font-weight:500}
-button:hover{background:#eff6f3}button.main{color:white;background:var(--green);border:0}button.main:hover{background:#094b3e}
-button.link{background:transparent;border-color:transparent;color:#4b6660}button.link:hover{background:#e9efed}
-header,footer{display:flex;align-items:center;gap:9px;padding:0 19px;flex:none;background:white;user-select:none}
-header{height:61px;border-bottom:1px solid var(--line)}footer{height:33px;font-size:12px;color:#60736d;border-top:1px solid var(--line)}
-.logo{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:700;letter-spacing:1px;margin-right:10px}
-.logo svg{width:32px;height:32px}.space{flex:1;min-width:0}.file{text-overflow:ellipsis;overflow:hidden;white-space:nowrap;font-weight:600;text-align:center;padding:0 8px}
-#home{display:grid;place-items:center;flex:1;padding:24px;overflow:auto;background:#f3f6f5}
-.card{width:min(905px,94vw);display:grid;grid-template-columns:1fr 1fr;align-items:stretch;border:1px solid #e0e6e3;box-shadow:0 16px 60px #143e3210;overflow:hidden;border-radius:21px;background:white;min-height:383px}
-.copy{padding:50px 35px 40px 48px;align-self:center}.copy h1{font-size:clamp(27px,3.4vw,37px);letter-spacing:-1px;margin:18px 0 12px;font-weight:700}
-.copy p{line-height:1.9;color:#63716e;margin:0 0 30px;font-size:14px}
-.copy button{height:41px;padding:0 19px;margin-right:6px}small{font-size:11px;font-weight:700;letter-spacing:2px;color:var(--green)}
-#demo{padding:0;margin-top:16px;font-size:13px;color:var(--green)}
-.art{display:grid;place-items:center;background:#e3ede5;min-width:0}.art svg{width:100%;height:auto}
-#work{flex:1;min-height:0;position:relative}
-.mount{position:absolute;inset:0}
-#work .pptxjs-editor{border:0;border-radius:0;font-family:inherit;min-height:0;background:#edf1f0}
-#work .pptxjs-editor-toolbar{gap:5px;padding:8px 11px;border-color:var(--line)}
-#work .pptxjs-tb-group{gap:2px;flex-shrink:0}
-#work .pptxjs-tb-btn{font-weight:500;min-width:26px;padding:0 6px}
-#work .pptxjs-tb-num{width:54px}#work .pptxjs-tb-color{width:27px}
-#work .pptxjs-tb-select{font-size:12px}#work .pptxjs-tb-label{font-size:12px;margin-left:3px}
-#work .pptxjs-tb-btn.pptxjs-on{background:#d9eee5;color:#105d4e;border-color:#abd6c8}
-#work .pptxjs-tb-btn:hover:enabled{background:#ecf6f2;color:#0f6e59}
-#work .pptxjs-editor-thumbs{background:#f9faf9;border-color:var(--line);gap:14px;padding-top:17px}
-#work .pptxjs-thumb-active .pptxjs-thumb-frame{outline:2px solid #118461}
-#work .pptxjs-thumb-active .pptxjs-thumb-num{color:var(--green);font-weight:bold}
-#work .pptxjs-editor-stage{padding:26px}
-#work .pptxjs-editor-stage .pptxjs-slide-wrap{box-shadow:0 5px 22px #0f312716,0 0 0 1px #25342d0a}
-#work .pptxjs-editor-overlay,#work .pptxjs-handle,#work .pptxjs-editor-text{border-color:#129172}
-#work .pptxjs-editor-text{font-family:inherit}
-#work .slide *,#show .slide *{box-sizing:content-box}
-#show{position:fixed;inset:0;z-index:100;background:black;color:white}
-#show .pptxjs-viewer{height:100%;display:grid;align-items:center}#show .pptxjs-stage{align-self:center}#show .slide{color:black}
-#nav{position:absolute;display:flex;gap:10px;align-items:center;bottom:16px;left:50%;transform:translateX(-50%);padding:5px 9px;background:#181c1fe0;border-radius:9px;z-index:110;color:white;transition:opacity .18s;font-size:13px}
-#nav button{background:transparent;border:none;color:white;height:28px;padding:0 8px}#nav button:hover{background:#ffffff30}#nav.sleep:not(:hover){opacity:0}
-#mask,#drop{position:fixed;inset:0;z-index:130;background:#f4f8f7ee;display:grid;place-items:center;font-size:20px;color:var(--green);font-weight:bold}
-#drop{border:4px dashed var(--green);pointer-events:none}
-#toast{position:fixed;bottom:53px;left:50%;transform:translateX(-50%);z-index:155;max-width:80vw;width:max-content;background:#203b34;color:white;box-shadow:0 5px 15px #16332728;border-radius:10px;font-size:14px;padding:13px 21px;line-height:1.65}
-dialog{max-width:640px;width:85vw;border:0;border-radius:15px;padding:25px;color:inherit;line-height:1.8}dialog::backdrop{background:#18242160}dialog pre{white-space:pre-wrap;overflow:auto;max-height:32vh;background:#f5f6f5;padding:12px;font-size:11px}dialog h2{margin:0}
-#legacy{color:#a75015}.dot{width:7px;height:7px;background:#239477;border-radius:50%}
-@media(max-width:930px){.copy{padding:32px 18px 30px 26px}header{gap:5px;padding:0 9px}header button{padding:0 10px}.logo{margin-right:3px}#tip{display:none}}
-</style></head><body>
-<header><div class="logo"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#136654"/><path d="M9 10h22v16H9z" fill="white"/><path d="M17 14l8 4-8 4z" fill="#136654"/><path d="M16 30h8" stroke="white" stroke-width="2.4" stroke-linecap="round"/></svg>轻映</div>
-<button id="open" title="Ctrl+O">打开</button><button id="fresh" class="link" title="Ctrl+N">新建</button>
-<span class="file space" id="filename"></span>
-<button id="save" hidden title="Ctrl+S">另存为 PPTX</button><button id="play" class="main" hidden title="从当前页放映 · F5">▷　放映</button>
-<button id="help" class="link">帮助</button></header>
-<main id="home"><div class="card"><div class="copy"><small>SLIDELITE　 /　 轻映</small>
-<h1>打开一份演示文稿</h1>
-<p>把 PPT 或 PPTX 文件拖到这里。<br>本地编辑，完成后另存为 PPTX。</p>
-<button id="choose" class="main">选择文件</button><button id="create">新建空白页</button><br>
-<button class="link" id="demo">试用示例文稿　→</button></div>
-<div class="art"><svg viewBox="0 0 460 390"><defs><filter id="sd" x="-35%" y="-45%" width="180%" height="200%"><feDropShadow dx="0" dy="11" stdDeviation="11" flood-color="#14362d" flood-opacity=".16"/></filter></defs>
-<g transform="rotate(10 247 179)"><rect x="96" y="65" width="300" height="190" rx="11" fill="#237c62"/><path d="M116 86h150" stroke="#ebf1d7" stroke-width="4"/></g>
-<g transform="rotate(-7 216 212)" filter="url(#sd)"><rect x="55" y="112" width="327" height="200" rx="11" fill="#fffdf7"/><circle cx="293" cy="200" r="61" fill="#ff6f47"/><path d="M205 202h119v90H205z" fill="#114c41"/><circle cx="264" cy="247" r="29" fill="#ffdb76"/>
-<path d="M81 171h110m-110 25h78" stroke="#163f36" stroke-width="14"/><path d="M81 233h93m-93 13h62" stroke="#9bb0a2" stroke-width="5"/><circle cx="85" cy="287" r="5" fill="#ff7048"/></g></svg></div></div></main>
-<section id="work" hidden></section>
-<footer><i class="dot"></i><span id="status">本机处理</span><span id="legacy" hidden>旧版导入 · 请检查排版</span><span class="space"></span><span id="tip">无需安装 WPS 或 Office</span></footer>
-<div id="show" hidden><div id="nav"><button id="prev">◀</button><span id="count"></span><button id="next">▶</button><button id="stop">退出放映　Esc</button></div></div>
-<div id="mask" hidden>正在打开…</div><div id="drop" hidden>松开以打开演示文稿</div><div id="toast" hidden></div>
+<style>@STYLE@</style>
+</head>
+<body>
+@GLYPHS@
+<header>
+ <div class="brand"><img src="@LOGO@" alt=""><b>轻映</b><span>SlideLite</span></div>
+ <div class="edit-tools">
+  <button id="backHome" class="square" aria-label="返回首页" title="返回首页">@i-home@</button>
+  <i class="rule"></i>
+  <button id="open" title="打开文稿 · Ctrl+O">@i-open@<span>打开</span></button>
+  <button id="fresh" title="新建空白文稿 · Ctrl+N">@i-add@<span>新建</span></button>
+ </div>
+ <div class="namebar"><span id="fileDot" hidden></span><span id="filename"></span></div>
+ <div class="edit-tools">
+  <button id="printBtn" title="打印 · Ctrl+P">@i-print@<span>打印</span></button>
+  <button id="save" title="另存为 PPTX · Ctrl+S">@i-save@<span>另存为</span></button>
+  <button id="play" class="main" title="从当前页放映 · F5">@i-play@放映</button>
+  <i class="rule"></i>
+ </div>
+ <button id="mode" class="square" title="切换至深色模式" aria-label="切换至深色模式">@i-moon@</button>
+ <button id="settings" title="设置默认打开方式">@i-settings@<span>设置</span></button>
+ <button id="help" title="帮助与快捷键">@i-help@<span>帮助</span></button>
+</header>
+<main id="home">
+ <div class="landing">
+  <section class="banner" aria-label="打开演示文稿">
+   @SKY@
+   <div class="intro">
+    <h1>打开演示文稿</h1>
+    <p>支持 PPT 和 PPTX，也可将文件拖到这里。</p>
+    <button id="choose" class="main" title="打开文稿 · Ctrl+O">@i-open@打开文件<kbd>Ctrl O</kbd></button>
+   </div>
+  </section>
+  <div class="caption"><h2>快速开始</h2></div>
+  <div class="gallery">
+   <button id="create" title="新建空白文稿 · Ctrl+N"><span class="cover blank">@i-add@</span><span class="card-name">空白文稿</span></button>
+   <button id="report" title="使用工作汇报模板新建 3 页文稿"><img class="cover" src="@REPORT_IMG@" alt=""><span class="card-name">工作汇报</span></button>
+   <button id="proposal" title="使用项目提案模板新建 3 页文稿"><img class="cover" src="@PROPOSAL_IMG@" alt=""><span class="card-name">项目提案</span></button>
+   <button id="demo" title="打开内置的操作示例"><img class="cover" src="@SAMPLE_IMG@" alt=""><span class="card-name">示例文稿</span></button>
+  </div>
+ </div>
+</main>
+<section id="work" hidden aria-label="演示文稿编辑器"></section>
+<footer>
+ <div class="start-foot">@i-shield@<span>文件仅在本机处理</span><div class="spacer"></div><button id="assoc">设置默认打开方式 @i-next@</button></div>
+ <div class="edit-foot">
+  <button id="side" class="square" title="收起缩略图" aria-label="收起缩略图" aria-pressed="true">@i-sidebar@</button>
+  <i class="rule"></i>
+  <button id="prevPage" class="square" title="上一页" aria-label="上一页">@i-prev@</button>
+  <span id="status"></span>
+  <button id="nextPage" class="square" title="下一页" aria-label="下一页">@i-next@</button>
+  <span id="legacy" hidden>旧版导入，请核对排版</span>
+  <span class="spacer"></span><span id="tip">双击改字　·　拖动调整</span><span class="spacer"></span>
+  <button id="minus" class="square" title="缩小" aria-label="缩小">@i-minus@</button>
+  <input id="zoom" type="range" min="10" max="250" step="1" value="100" aria-label="画布缩放">
+  <button id="plus" class="square" title="放大" aria-label="放大">@i-add@</button>
+  <output id="zoomValue" for="zoom"></output>
+  <button id="fit" class="square" title="适应窗口" aria-label="适应窗口" aria-pressed="true">@i-fit@</button>
+ </div>
+</footer>
+<div id="show" hidden><div id="nav"><button class="square" id="prev" aria-label="上一页">@i-prev@</button><span id="count"></span><button class="square" id="next" aria-label="下一页">@i-next@</button><i class="rule"></i><button id="stop" title="Esc">退出放映</button></div></div>
+<div id="mask" hidden role="status"></div>
+<div id="drop" hidden><div>@i-open@松开以打开演示文稿</div></div>
+<div id="toast" role="status" hidden></div>
 <input type="file" hidden id="pick" accept=".pptx,.ppt">
-<dialog id="about"><button id="close" style="float:right">关闭</button><h2>轻映 · SlideLite 1.0</h2>
-<p>双击文本框修改文字，按 Ctrl + Enter 确认，按 Esc 取消。选中图形后拖动或用方向键微调。Ctrl + Z 撤销，Ctrl + Y 重做。按 F5 从当前页放映，方向键翻页，Esc 退出。</p>
-<p>Ctrl + O 打开，Ctrl + N 新建，Ctrl + S 另存为 PPTX。也可将文稿直接拖到程序图标上。单份文稿最大 80 MiB。</p>
-<p>适合基础编辑。PowerPoint 97–2003 的 .ppt 先在本机转换，不写回旧格式。复杂动画、图表、母版、组合对象、混合文字样式和音视频可能变化，表格等对象不支持直接改字。请保留原件并检查另存的文件。暂不支持加密文稿。</p>
-<details><summary>开源组件及许可</summary><pre>@NOTICE@</pre></details></dialog>
-<script>@LIB@</script><script>@APP@</script></body></html>
+<dialog id="prefs" class="prefs" aria-labelledby="prefTitle">
+ <div class="dlg-head"><i class="badge">@i-settings@</i><h2 id="prefTitle">默认打开方式</h2><span class="spacer"></span><button class="square" id="prefClose" aria-label="关闭">@i-close@</button></div>
+ <p>在 Windows 默认应用中为两种格式分别选择「轻映 SlideLite」，以后就能双击文件打开。</p>
+ <div class="list">
+  <div class="line">@i-doc@<strong>.ppt</strong> PowerPoint 97–2003 <output id="isPpt">等待检查</output></div>
+  <div class="line">@i-doc@<strong>.pptx</strong> PowerPoint 文稿 <output id="isPptx">等待检查</output></div>
+ </div>
+ <p class="note">先把轻映放在固定位置。移动或改名后需要重新设置。也可以右键文稿，在「打开方式」中找到本程序并选「始终」。</p>
+ <div class="actions"><button class="outline" id="prefCancel">关闭</button><button id="register" class="main">设置为默认应用 @i-arrow@</button></div>
+</dialog>
+<dialog id="printDlg" class="prefs" aria-labelledby="printTitle">
+ <div class="dlg-head"><i class="badge">@i-print@</i><h2 id="printTitle">打印演示文稿</h2><span class="spacer"></span><button class="square" id="printClose" aria-label="关闭">@i-close@</button></div>
+ <p id="sheetTitle"></p>
+ <div class="list">
+  <label class="line"><input name="scope" type="radio" value="all" checked>全部页面<span id="allCount"></span></label>
+  <label class="line"><input name="scope" type="radio" value="current">当前页<span id="thisPage"></span></label>
+  <div class="line custom-line"><label><input name="scope" id="custom" type="radio" value="custom">指定页码</label><input id="pages" aria-label="指定页码" maxlength="180" placeholder="如 2 或 1,3-5"></div>
+ </div>
+ <output role="alert" id="pageErr"></output>
+ <p class="note">默认 A4 横向，每张纸一页。全部页面包含隐藏页。<br>在预览中可选择打印机、份数或另存为 PDF。</p>
+ <div class="actions"><button id="cancelPrint" class="outline">取消</button><button class="main" id="preview">打印预览 @i-arrow@</button></div>
+</dialog>
+<div id="paper" class="pptxjs" aria-hidden="true"></div>
+<dialog id="about" aria-labelledby="aboutTitle">
+ <div class="dlg-head"><img src="@LOGO@" width="40" height="40" alt=""><h2 id="aboutTitle">轻映 SlideLite</h2><span class="version">1.2.0</span><span class="spacer"></span><button class="square" id="close" aria-label="关闭">@i-close@</button></div>
+ <p>拖入文稿或点击「打开」。双击文字进行编辑，拖动对象调整位置，按方向键微调。按住 Ctrl 滚动鼠标滚轮可缩放画布。</p>
+ <div class="keys">
+  <span>打开文稿<kbd>Ctrl O</kbd></span><span>新建空白文稿<kbd>Ctrl N</kbd></span>
+  <span>另存为 PPTX<kbd>Ctrl S</kbd></span><span>打印<kbd>Ctrl P</kbd></span>
+  <span>撤销<kbd>Ctrl Z</kbd></span><span>重做<kbd>Ctrl Y</kbd></span>
+  <span>确认改字<kbd>Ctrl Enter</kbd></span><span>复制对象<kbd>Ctrl D</kbd></span>
+  <span>开始放映<kbd>F5</kbd></span><span>退出放映<kbd>Esc</kbd></span>
+ </div>
+ <p class="note">文件上限为 80 MiB。旧版 PPT 在本机转换后仅可另存为 PPTX。暂不支持加密文稿。复杂动画、图表、母版、音视频或混合样式可能变化，部分对象无法直接改字。请保留原件，打印或保存前先核对排版。</p>
+ <details><summary>开源组件及许可</summary><pre>@NOTICE@</pre></details>
+</dialog>
+<script>@LIB@</script><script>@APP@</script>
+</body></html>

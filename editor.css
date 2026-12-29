@@ -1,0 +1,117 @@
+.editing header{height:59px;background:var(--panel);padding:0 16px;border-bottom:1px solid var(--line)}
+.editing .brand span,.editing header #settings span,.editing header #help span{display:none}
+.editing .brand{gap:6px;margin-right:13px}
+.editing .brand b{font-size:17px}
+.editing .brand img{height:33px;width:33px}
+.edit-tools{gap:2px}
+.editing header button{height:34px;padding:0 10px}
+.editing header .square,.editing header #help,.editing header #settings{padding:0;width:34px}
+.editing #mode{margin-right:0}
+#play{padding:0 15px;gap:5px;margin:0 4px 0 7px}
+#filename{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#fileDot{height:7px;width:7px;flex:none;border-radius:50%;background:var(--accent)}
+#work{flex:1;min-height:0;position:relative}
+.mount{position:absolute;inset:0}
+#work .pptxjs-editor{font:14px 'Segoe UI','Microsoft YaHei UI','Noto Sans CJK SC',sans-serif;color:var(--text);border:none;border-radius:0;min-height:0;background:var(--workspace)}
+#work .pptxjs-editor-toolbar{gap:9px;padding:8px 16px;background:var(--panel);border-color:var(--line);align-items:center;flex-wrap:wrap}
+#work .pptxjs-tb-group{gap:3px;flex:none;padding-right:9px;border-color:var(--line)}
+#work .pptxjs-tb-group:last-child{padding:0;border:0}
+#work .pptxjs-tb-btn,#work .picker{height:32px;min-width:32px;display:inline-flex;align-items:center;justify-content:center;position:relative;gap:5px;padding:0 6px;font-weight:500;border-radius:6px}
+#work .glyph{width:17px;height:17px}
+#work .pptxjs-tb-btn:focus-visible,#work .picker:has(:focus-visible),#work .pptxjs-tb-num:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+#work .pptxjs-tb-btn:hover:enabled,#work .picker:not(:has(:disabled)):hover{color:var(--ink);background:var(--hover);border-color:transparent}
+#work .pptxjs-tb-btn.pptxjs-on,#work .pptxjs-tb-btn.pptxjs-on:hover{background:var(--soft);color:var(--accent);border-color:transparent}
+#work .pptxjs-tb-btn[data-tool=addSlide]{color:var(--accent);font-size:13px;gap:1px}
+#work .pptxjs-tb-btn[data-tool=addSlide]:hover{background:var(--soft)}
+#work [data-tool=delSlide]:enabled:hover,#work [data-tool=delShape]:enabled:hover{color:#db3722;background:#ec4a2414}
+#work .pptxjs-tb-num{font-size:13px;background:var(--bg);border-color:var(--line);color:var(--ink);padding-left:7px;width:60px;height:30px;margin-right:3px;border-radius:6px}
+#work .pptxjs-tb-num:disabled{opacity:.65}
+#work [data-tool=bold],#work [data-tool=underline],#work [data-tool=italic]{font-family:Arial,sans-serif;font-size:15px}
+#work .picker input,#work .picker select{position:absolute;inset:0;height:100%;width:100%;padding:0;margin:0;border:0}
+#work .picker select{opacity:0}
+#work .picker.select{gap:4px}
+#work .picker.select .glyph:last-of-type{width:12px;height:12px}
+#work .picker input{appearance:none;background:transparent}
+#work .picker input::-webkit-color-swatch-wrapper{padding:24px 7px 4px}
+#work .picker input::-webkit-color-swatch{border:0;box-shadow:0 0 0 1px #8080804a;border-radius:2px}
+#work .picker.color .glyph{margin-top:-3px}
+#work .picker:has(:disabled){opacity:.4;cursor:default}
+#work .picker :disabled{cursor:default}
+#work .rail{width:207px;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-flow:column;flex:none}
+.rail-head{display:flex;align-items:center;justify-content:space-between;padding:8px 11px 6px 18px;font-size:13px}
+#work .rail-controls{padding:7px 9px;border-top:1px solid var(--line);justify-content:space-between}
+#work .pptxjs-editor-thumbs{width:100%;min-height:0;flex:1;background:transparent;border:0;gap:19px;padding:9px 9px 13px 10px;scrollbar-width:thin}
+#work .pptxjs-thumb{gap:9px;flex:none;align-items:flex-start}
+#work .pptxjs-thumb-num{color:var(--muted);width:15px;flex:none;font-size:12px;text-align:center;font-variant-numeric:tabular-nums}
+#work .pptxjs-thumb-frame{flex:none;border-radius:5px;outline:1px solid var(--line);box-shadow:0 2px 5px #1319200c}
+#work .pptxjs-thumb:hover .pptxjs-thumb-frame{outline-color:var(--accent)}
+#work .pptxjs-thumb-active .pptxjs-thumb-frame{outline:2px solid var(--accent);outline-offset:2px}
+#work .pptxjs-thumb-active .pptxjs-thumb-num{color:var(--accent);font-weight:700}
+#work .pptxjs-thumb-hidden .pptxjs-thumb-num{text-decoration:line-through}
+#work .pptxjs-editor-stage{padding:clamp(17px,2.5vw,42px);scrollbar-width:thin}
+#work .pptxjs-editor-stage>.pptxjs-viewer{min-height:100%;height:auto;display:flex;flex-direction:column;justify-content:center}
+#work .pptxjs-editor-stage.manual .pptxjs-stage{width:max-content;min-width:100%}
+#work .pptxjs-editor-stage .pptxjs-slide-wrap{box-shadow:0 4px 22px #141e2c14,0 0 0 1px #46321d0e}
+#work .pptxjs-editor-overlay,#work .pptxjs-handle,#work .pptxjs-editor-text{border-color:var(--accent)}
+#work .pptxjs-handle{border-radius:50%;background:var(--panel)}
+#work .pptxjs-editor-text{font-family:inherit;color:#191919;background:#fffffffa;user-select:text}
+.pptxjs .slide,#paper,#show{color-scheme:light}
+.edit-foot{padding:0 14px;gap:4px;height:40px;border-top:1px solid var(--line);background:var(--panel);font-size:12px}
+.edit-foot .square{width:29px;height:28px;border-radius:6px}
+.edit-foot .glyph{width:16px;height:16px}
+.edit-foot [aria-pressed=true]{color:var(--accent)}
+#side{margin-right:1px}
+#legacy{margin-left:12px;color:var(--accent)}
+#status,#zoomValue,#count{color:var(--text);font-variant-numeric:tabular-nums;text-align:center}
+#status{min-width:68px}
+#zoomValue{width:43px}
+#zoom{width:clamp(86px,9vw,135px);height:4px;margin:0 3px;accent-color:var(--accent)}
+#show{position:fixed;inset:0;z-index:100;background:black;color:white}
+#show .pptxjs-viewer{height:100%;display:grid;align-items:center}
+#show .pptxjs-stage{align-self:center}
+#nav{position:absolute;display:flex;gap:8px;align-items:center;bottom:21px;left:50%;transform:translateX(-50%);padding:5px 7px;background:#191b20dc;border:1px solid #ffffff22;backdrop-filter:blur(14px);border-radius:14px;z-index:110;transition:opacity .18s;font-size:13px}
+#count{color:white;min-width:56px}
+#nav .rule{background:#ffffff50;margin:0}
+#nav button{background:transparent;border:none;color:white;height:32px}
+#nav button:hover{background:#ffffff30}
+#nav.sleep:not(:hover){opacity:0}
+@media(max-width:1100px) {
+ #work .pptxjs-editor-toolbar{padding-inline:10px;gap:6px}
+ #work .pptxjs-tb-group{gap:2px;padding-right:6px}
+ #work .pptxjs-tb-btn,#work .picker{min-width:30px;padding:0 4px}
+}
+@media(max-width:965px) {
+ .editing header{padding-inline:10px}
+ .editing header #fresh span,.editing header #open span,.editing .brand b{display:none}
+ .editing .brand{margin-right:1px}
+ #work .pptxjs-editor-toolbar .pptxjs-tb-btn span,#work .picker span{display:none}
+ #work .rail{width:184px}
+ #work .pptxjs-editor-thumbs{padding-left:5px}
+ #work .pptxjs-thumb-frame{zoom:.92}
+ #work .pptxjs-thumb{gap:7px}
+ #work .rail-controls{padding:6px}
+}
+@media(max-width:830px) {
+ #tip{display:none}
+ .editing header button{padding-inline:6px}
+ .editing header .rule{margin:0 3px}
+ .editing header #play{padding-inline:9px;margin:0 2px}
+ #work .pptxjs-editor-toolbar{gap:4px;padding:6px}
+ #work .pptxjs-tb-group:not(.rail-controls){gap:1px;padding-right:4px}
+ #work .pptxjs-tb-btn,#work .picker{min-width:27px;height:30px;padding:0 3px}
+ #work .pptxjs-tb-num{width:52px}
+ #work .rail{width:162px}
+ #work .pptxjs-thumb-frame{zoom:.78}
+ #work .glyph{width:16px;height:16px}
+}
+@media(max-width:720px) {
+ #work .pptxjs-editor-toolbar{padding:5px 4px;gap:2px}
+ #work .pptxjs-tb-group:not(.rail-controls){gap:0;padding-right:1px}
+ .edit-foot{padding-inline:5px}
+ #legacy{margin-left:3px}
+ #work .pptxjs-tb-btn,#work .picker{min-width:25px}
+ #work .rail-controls{gap:0}
+}
+@media(max-width:675px){
+ .editing header #printBtn span,.editing header #save span{display:none}
+}
