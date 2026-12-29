@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+/pywin/
+/microsoft.netframework.referenceassemblies.net48/
+/microsoft.web.webview2/
+/*.zip
+/*.exe
+/page.html
+/.vs/
+.DS_Store
+Thumbs.db

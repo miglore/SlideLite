@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.ico binary
+*.pptx binary
+*.png binary
+pptxjs/** linguist-vendored
+ppt2/** linguist-vendored

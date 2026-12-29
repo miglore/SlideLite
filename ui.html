@@ -1,0 +1,74 @@
+<!doctype html><html lang="zh-CN"><head><meta charset=utf-8>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src @HASH@; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none';">
+<title>轻映</title>
+<style>
+:root{font:14px 'Microsoft YaHei UI','Noto Sans CJK SC',sans-serif;color:#233431;--green:#136654;--line:#dce4e1}
+*{box-sizing:border-box}body{margin:0;background:#f4f6f5;overflow:hidden;display:flex;flex-direction:column;height:100vh}
+[hidden]{display:none!important}button,select,input{font:inherit;color:inherit}button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:8px;height:35px;white-space:nowrap;background:white;padding:0 14px;cursor:pointer;font-weight:500}
+button:hover{background:#eff6f3}button.main{color:white;background:var(--green);border:0}button.main:hover{background:#094b3e}
+button.link{background:transparent;border-color:transparent;color:#4b6660}button.link:hover{background:#e9efed}
+header,footer{display:flex;align-items:center;gap:9px;padding:0 19px;flex:none;background:white;user-select:none}
+header{height:61px;border-bottom:1px solid var(--line)}footer{height:33px;font-size:12px;color:#60736d;border-top:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:700;letter-spacing:1px;margin-right:10px}
+.logo svg{width:32px;height:32px}.space{flex:1;min-width:0}.file{text-overflow:ellipsis;overflow:hidden;white-space:nowrap;font-weight:600;text-align:center;padding:0 8px}
+#home{display:grid;place-items:center;flex:1;padding:24px;overflow:auto;background:#f3f6f5}
+.card{width:min(905px,94vw);display:grid;grid-template-columns:1fr 1fr;align-items:stretch;border:1px solid #e0e6e3;box-shadow:0 16px 60px #143e3210;overflow:hidden;border-radius:21px;background:white;min-height:383px}
+.copy{padding:50px 35px 40px 48px;align-self:center}.copy h1{font-size:clamp(27px,3.4vw,37px);letter-spacing:-1px;margin:18px 0 12px;font-weight:700}
+.copy p{line-height:1.9;color:#63716e;margin:0 0 30px;font-size:14px}
+.copy button{height:41px;padding:0 19px;margin-right:6px}small{font-size:11px;font-weight:700;letter-spacing:2px;color:var(--green)}
+#demo{padding:0;margin-top:16px;font-size:13px;color:var(--green)}
+.art{display:grid;place-items:center;background:#e3ede5;min-width:0}.art svg{width:100%;height:auto}
+#work{flex:1;min-height:0;position:relative}
+.mount{position:absolute;inset:0}
+#work .pptxjs-editor{border:0;border-radius:0;font-family:inherit;min-height:0;background:#edf1f0}
+#work .pptxjs-editor-toolbar{gap:5px;padding:8px 11px;border-color:var(--line)}
+#work .pptxjs-tb-group{gap:2px;flex-shrink:0}
+#work .pptxjs-tb-btn{font-weight:500;min-width:26px;padding:0 6px}
+#work .pptxjs-tb-num{width:54px}#work .pptxjs-tb-color{width:27px}
+#work .pptxjs-tb-select{font-size:12px}#work .pptxjs-tb-label{font-size:12px;margin-left:3px}
+#work .pptxjs-tb-btn.pptxjs-on{background:#d9eee5;color:#105d4e;border-color:#abd6c8}
+#work .pptxjs-tb-btn:hover:enabled{background:#ecf6f2;color:#0f6e59}
+#work .pptxjs-editor-thumbs{background:#f9faf9;border-color:var(--line);gap:14px;padding-top:17px}
+#work .pptxjs-thumb-active .pptxjs-thumb-frame{outline:2px solid #118461}
+#work .pptxjs-thumb-active .pptxjs-thumb-num{color:var(--green);font-weight:bold}
+#work .pptxjs-editor-stage{padding:26px}
+#work .pptxjs-editor-stage .pptxjs-slide-wrap{box-shadow:0 5px 22px #0f312716,0 0 0 1px #25342d0a}
+#work .pptxjs-editor-overlay,#work .pptxjs-handle,#work .pptxjs-editor-text{border-color:#129172}
+#work .pptxjs-editor-text{font-family:inherit}
+#work .slide *,#show .slide *{box-sizing:content-box}
+#show{position:fixed;inset:0;z-index:100;background:black;color:white}
+#show .pptxjs-viewer{height:100%;display:grid;align-items:center}#show .pptxjs-stage{align-self:center}#show .slide{color:black}
+#nav{position:absolute;display:flex;gap:10px;align-items:center;bottom:16px;left:50%;transform:translateX(-50%);padding:5px 9px;background:#181c1fe0;border-radius:9px;z-index:110;color:white;transition:opacity .18s;font-size:13px}
+#nav button{background:transparent;border:none;color:white;height:28px;padding:0 8px}#nav button:hover{background:#ffffff30}#nav.sleep:not(:hover){opacity:0}
+#mask,#drop{position:fixed;inset:0;z-index:130;background:#f4f8f7ee;display:grid;place-items:center;font-size:20px;color:var(--green);font-weight:bold}
+#drop{border:4px dashed var(--green);pointer-events:none}
+#toast{position:fixed;bottom:53px;left:50%;transform:translateX(-50%);z-index:155;max-width:80vw;width:max-content;background:#203b34;color:white;box-shadow:0 5px 15px #16332728;border-radius:10px;font-size:14px;padding:13px 21px;line-height:1.65}
+dialog{max-width:640px;width:85vw;border:0;border-radius:15px;padding:25px;color:inherit;line-height:1.8}dialog::backdrop{background:#18242160}dialog pre{white-space:pre-wrap;overflow:auto;max-height:32vh;background:#f5f6f5;padding:12px;font-size:11px}dialog h2{margin:0}
+#legacy{color:#a75015}.dot{width:7px;height:7px;background:#239477;border-radius:50%}
+@media(max-width:930px){.copy{padding:32px 18px 30px 26px}header{gap:5px;padding:0 9px}header button{padding:0 10px}.logo{margin-right:3px}#tip{display:none}}
+</style></head><body>
+<header><div class="logo"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#136654"/><path d="M9 10h22v16H9z" fill="white"/><path d="M17 14l8 4-8 4z" fill="#136654"/><path d="M16 30h8" stroke="white" stroke-width="2.4" stroke-linecap="round"/></svg>轻映</div>
+<button id="open" title="Ctrl+O">打开</button><button id="fresh" class="link" title="Ctrl+N">新建</button>
+<span class="file space" id="filename"></span>
+<button id="save" hidden title="Ctrl+S">另存为 PPTX</button><button id="play" class="main" hidden title="从当前页放映 · F5">▷　放映</button>
+<button id="help" class="link">帮助</button></header>
+<main id="home"><div class="card"><div class="copy"><small>SLIDELITE　 /　 轻映</small>
+<h1>打开一份演示文稿</h1>
+<p>把 PPT 或 PPTX 文件拖到这里。<br>本地编辑，完成后另存为 PPTX。</p>
+<button id="choose" class="main">选择文件</button><button id="create">新建空白页</button><br>
+<button class="link" id="demo">试用示例文稿　→</button></div>
+<div class="art"><svg viewBox="0 0 460 390"><defs><filter id="sd" x="-35%" y="-45%" width="180%" height="200%"><feDropShadow dx="0" dy="11" stdDeviation="11" flood-color="#14362d" flood-opacity=".16"/></filter></defs>
+<g transform="rotate(10 247 179)"><rect x="96" y="65" width="300" height="190" rx="11" fill="#237c62"/><path d="M116 86h150" stroke="#ebf1d7" stroke-width="4"/></g>
+<g transform="rotate(-7 216 212)" filter="url(#sd)"><rect x="55" y="112" width="327" height="200" rx="11" fill="#fffdf7"/><circle cx="293" cy="200" r="61" fill="#ff6f47"/><path d="M205 202h119v90H205z" fill="#114c41"/><circle cx="264" cy="247" r="29" fill="#ffdb76"/>
+<path d="M81 171h110m-110 25h78" stroke="#163f36" stroke-width="14"/><path d="M81 233h93m-93 13h62" stroke="#9bb0a2" stroke-width="5"/><circle cx="85" cy="287" r="5" fill="#ff7048"/></g></svg></div></div></main>
+<section id="work" hidden></section>
+<footer><i class="dot"></i><span id="status">本机处理</span><span id="legacy" hidden>旧版导入 · 请检查排版</span><span class="space"></span><span id="tip">无需安装 WPS 或 Office</span></footer>
+<div id="show" hidden><div id="nav"><button id="prev">◀</button><span id="count"></span><button id="next">▶</button><button id="stop">退出放映　Esc</button></div></div>
+<div id="mask" hidden>正在打开…</div><div id="drop" hidden>松开以打开演示文稿</div><div id="toast" hidden></div>
+<input type="file" hidden id="pick" accept=".pptx,.ppt">
+<dialog id="about"><button id="close" style="float:right">关闭</button><h2>轻映 · SlideLite 1.0</h2>
+<p>双击文本框修改文字，按 Ctrl + Enter 确认，按 Esc 取消。选中图形后拖动或用方向键微调。Ctrl + Z 撤销，Ctrl + Y 重做。按 F5 从当前页放映，方向键翻页，Esc 退出。</p>
+<p>Ctrl + O 打开，Ctrl + N 新建，Ctrl + S 另存为 PPTX。也可将文稿直接拖到程序图标上。单份文稿最大 80 MiB。</p>
+<p>适合基础编辑。PowerPoint 97–2003 的 .ppt 先在本机转换，不写回旧格式。复杂动画、图表、母版、组合对象、混合文字样式和音视频可能变化，表格等对象不支持直接改字。请保留原件并检查另存的文件。暂不支持加密文稿。</p>
+<details><summary>开源组件及许可</summary><pre>@NOTICE@</pre></details></dialog>
+<script>@LIB@</script><script>@APP@</script></body></html>
